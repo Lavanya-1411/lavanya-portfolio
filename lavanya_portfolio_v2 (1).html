@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Lavanya B – Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #050810;
+  --bg2: #080c18;
+  --bg3: #0d1226;
+  --accent: #00d4ff;
+  --accent2: #ff6b2b;
+  --accent3: #7b2fff;
+  --text: #e8eeff;
+  --muted: #6a7490;
+  --card: rgba(13,18,38,0.85);
+  --border: rgba(0,212,255,0.15);
+  --glow: 0 0 30px rgba(0,212,255,0.25);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;overflow-x:hidden;cursor:none;}
+.cursor{position:fixed;width:10px;height:10px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transition:transform .1s;mix-blend-mode:screen;}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;z-index:9998;transition:all .15s ease;opacity:.6;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");opacity:.4;pointer-events:none;z-index:0;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 4rem;background:rgba(5,8,16,0.7);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Orbitron',sans-serif;font-size:1.1rem;font-weight:900;color:var(--accent);letter-spacing:3px;text-shadow:var(--glow);}
+.nav-links{display:flex;gap:2.5rem;}
+.nav-links a{font-family:'Rajdhani',sans-serif;font-size:.95rem;font-weight:600;color:var(--muted);letter-spacing:2px;text-decoration:none;text-transform:uppercase;transition:color .3s;}
+.nav-links a:hover{color:var(--accent);}
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:0 4rem;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 60% 50%, rgba(0,212,255,0.07) 0%, transparent 60%),radial-gradient(ellipse 50% 80% at 90% 20%, rgba(123,47,255,0.08) 0%, transparent 50%),radial-gradient(ellipse 40% 40% at 10% 80%, rgba(255,107,43,0.06) 0%, transparent 50%);}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);}
+.hero-content{position:relative;z-index:2;max-width:700px;}
+.hero-tag{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--accent);letter-spacing:4px;margin-bottom:1.5rem;display:flex;align-items:center;gap:.8rem;opacity:0;animation:fadeUp .8s .2s forwards;}
+.hero-tag::before{content:'';width:30px;height:1px;background:var(--accent);}
+h1{font-family:'Orbitron',sans-serif;font-size:clamp(2.8rem,5vw,4.5rem);font-weight:900;line-height:1.1;margin-bottom:1rem;opacity:0;animation:fadeUp .8s .4s forwards;}
+h1 span{display:block;background:linear-gradient(135deg,#00d4ff,#7b2fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-size:1.15rem;font-weight:400;color:var(--muted);line-height:1.7;max-width:520px;margin-bottom:2.5rem;opacity:0;animation:fadeUp .8s .6s forwards;}
+.hero-btns{display:flex;gap:1.2rem;flex-wrap:wrap;opacity:0;animation:fadeUp .8s .8s forwards;}
+.btn{font-family:'Orbitron',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;padding:.85rem 2rem;border-radius:2px;border:none;cursor:none;text-decoration:none;transition:all .3s;display:inline-flex;align-items:center;gap:.6rem;}
+.btn-primary{background:var(--accent);color:#050810;box-shadow:0 0 25px rgba(0,212,255,0.3);}
+.btn-primary:hover{box-shadow:0 0 45px rgba(0,212,255,0.6);transform:translateY(-2px);}
+.btn-outline{background:transparent;color:var(--accent);border:1.5px solid var(--accent);}
+.btn-outline:hover{background:rgba(0,212,255,0.08);transform:translateY(-2px);}
+.ticker{width:100%;overflow:hidden;background:rgba(0,212,255,0.05);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:.6rem 0;}
+.ticker-inner{display:flex;gap:0;animation:ticker 20s linear infinite;white-space:nowrap;}
+.ticker-item{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--accent);letter-spacing:2px;padding:0 2.5rem;opacity:.7;}
+.ticker-item::after{content:'◆';margin-left:2.5rem;opacity:.4;}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+section{padding:6rem 4rem;position:relative;}
+.section-label{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--accent2);letter-spacing:4px;text-transform:uppercase;margin-bottom:.8rem;display:flex;align-items:center;gap:.8rem;}
+.section-label::before{content:'';width:20px;height:1px;background:var(--accent2);}
+.section-title{font-family:'Orbitron',sans-serif;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:700;margin-bottom:3rem;line-height:1.2;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.stat-card{background:var(--card);border:1px solid var(--border);padding:1.5rem;border-radius:4px;text-align:center;transition:border-color .3s, box-shadow .3s;backdrop-filter:blur(10px);}
+.stat-card:hover{border-color:var(--accent);box-shadow:var(--glow);}
+.stat-num{font-family:'Orbitron',sans-serif;font-size:2rem;font-weight:900;color:var(--accent);display:block;margin-bottom:.3rem;}
+.stat-label{font-size:.85rem;color:var(--muted);letter-spacing:1px;}
+.about-text p{color:var(--muted);line-height:1.8;font-size:1.05rem;margin-bottom:1rem;}
+.skills-section{background:var(--bg2);}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;}
+.skill-group{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:1.8rem;transition:all .3s;backdrop-filter:blur(10px);}
+.skill-group:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:var(--glow);}
+.skill-group-title{font-family:'Orbitron',sans-serif;font-size:.75rem;font-weight:700;color:var(--accent2);letter-spacing:2px;margin-bottom:1.2rem;text-transform:uppercase;}
+.skill-item{display:flex;align-items:center;justify-content:space-between;margin-bottom:.9rem;}
+.skill-name{font-size:.95rem;color:var(--text);font-weight:500;}
+.skill-bar-wrap{width:120px;height:4px;background:rgba(255,255,255,0.07);border-radius:2px;overflow:hidden;}
+.skill-bar{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent3));transition:width 1.5s ease;}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1.8rem;}
+.project-card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:2rem;position:relative;overflow:hidden;transition:all .4s;backdrop-filter:blur(10px);cursor:none;}
+.project-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent3),var(--accent2));transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.project-card:hover::before{transform:scaleX(1);}
+.project-card:hover{border-color:rgba(0,212,255,0.3);transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,0.5),var(--glow);}
+.project-num{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--accent);letter-spacing:3px;margin-bottom:1rem;opacity:.6;}
+.project-title{font-family:'Orbitron',sans-serif;font-size:1rem;font-weight:700;color:var(--text);margin-bottom:.8rem;line-height:1.4;}
+.project-desc{font-size:.95rem;color:var(--muted);line-height:1.7;margin-bottom:1.5rem;}
+.project-tags{display:flex;flex-wrap:wrap;gap:.5rem;}
+.tag{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:1px;padding:.3rem .7rem;border-radius:2px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);color:var(--accent);}
+.tag.orange{background:rgba(255,107,43,0.08);border-color:rgba(255,107,43,0.2);color:var(--accent2);}
+.tag.purple{background:rgba(123,47,255,0.08);border-color:rgba(123,47,255,0.2);color:var(--accent3);}
+.timeline-section{background:var(--bg3);}
+.timeline{position:relative;padding-left:2rem;}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(180deg,var(--accent),var(--accent3),transparent);}
+.timeline-item{position:relative;margin-bottom:3rem;opacity:0;transform:translateX(-20px);transition:all .6s;}
+.timeline-item.visible{opacity:1;transform:translateX(0);}
+.timeline-dot{position:absolute;left:-2.38rem;top:.2rem;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);border:2px solid var(--bg3);}
+.timeline-date{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--accent2);letter-spacing:2px;margin-bottom:.5rem;}
+.timeline-title{font-family:'Orbitron',sans-serif;font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:.3rem;}
+.timeline-org{font-size:.95rem;color:var(--muted);margin-bottom:.6rem;}
+.timeline-desc{font-size:.92rem;color:var(--muted);line-height:1.7;}
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;}
+.cert-card{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:1.4rem;display:flex;align-items:flex-start;gap:1rem;transition:all .3s;backdrop-filter:blur(10px);}
+.cert-card:hover{border-color:var(--accent);box-shadow:var(--glow);transform:translateY(-2px);}
+.cert-icon{font-size:1.4rem;min-width:32px;filter:drop-shadow(0 0 6px var(--accent));}
+.cert-name{font-size:.92rem;font-weight:600;color:var(--text);margin-bottom:.2rem;}
+.cert-issuer{font-size:.78rem;color:var(--muted);}
+.contact-section{background:var(--bg2);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+.contact-info{display:flex;flex-direction:column;gap:1.2rem;}
+.contact-item{display:flex;align-items:center;gap:1rem;padding:1.2rem 1.5rem;background:var(--card);border:1px solid var(--border);border-radius:4px;transition:all .3s;}
+.contact-item:hover{border-color:var(--accent);box-shadow:var(--glow);}
+.contact-icon{font-size:1.2rem;color:var(--accent);}
+.contact-text{font-size:.95rem;color:var(--text);}
+.contact-text small{display:block;font-size:.78rem;color:var(--muted);}
+.download-box{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:2.5rem;text-align:center;}
+.download-box h3{font-family:'Orbitron',sans-serif;font-size:1.1rem;margin-bottom:.8rem;color:var(--text);}
+.download-box p{color:var(--muted);font-size:.95rem;margin-bottom:1.5rem;line-height:1.6;}
+.download-btns{display:flex;flex-direction:column;gap:.8rem;}
+footer{border-top:1px solid var(--border);padding:2rem 4rem;display:flex;align-items:center;justify-content:space-between;background:var(--bg);}
+.footer-logo{font-family:'Orbitron',sans-serif;font-size:.9rem;color:var(--accent);letter-spacing:3px;}
+.footer-copy{font-size:.82rem;color:var(--muted);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(30px);transition:all .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.hero-floater{position:absolute;right:4rem;top:50%;transform:translateY(-50%);width:380px;height:380px;opacity:0;animation:fadeUp .8s 1s forwards;}
+.floater-ring{position:absolute;border-radius:50%;border:1px solid;animation:spin linear infinite;}
+.ring1{inset:0;border-color:rgba(0,212,255,0.2);animation-duration:20s;}
+.ring2{inset:20px;border-color:rgba(123,47,255,0.15);animation-duration:15s;animation-direction:reverse;}
+.ring3{inset:50px;border-color:rgba(255,107,43,0.1);animation-duration:25s;}
+.floater-center{position:absolute;inset:80px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,255,0.12),rgba(123,47,255,0.08),transparent);display:flex;align-items:center;justify-content:center;border:1px solid rgba(0,212,255,0.2);}
+.floater-text{font-family:'Orbitron',sans-serif;font-size:.65rem;letter-spacing:3px;color:var(--accent);text-align:center;line-height:2;opacity:.8;}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.orbit-dot{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:orbit 4s linear infinite;}
+.orbit-dot:nth-child(2){background:var(--accent2);box-shadow:0 0 10px var(--accent2);animation-delay:-2s;animation-duration:6s;}
+@keyframes orbit{from{transform:rotate(0deg) translateX(185px) rotate(0deg)}to{transform:rotate(360deg) translateX(185px) rotate(-360deg)}}
+@media(max-width:768px){nav{padding:1rem 1.5rem;}.nav-links{display:none;}section{padding:4rem 1.5rem;}.hero{padding:0 1.5rem;padding-top:5rem;}.hero-floater{display:none;}.about-grid,.contact-grid{grid-template-columns:1fr;}footer{padding:1.5rem;flex-direction:column;gap:.8rem;text-align:center;}}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <div class="nav-logo">LB_v2027</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#timeline">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">AUTOMOBILE ENGINEER · DATA SCIENTIST</div>
+    <h1>LAVANYA<span>B.</span></h1>
+    <p class="hero-sub">Engineering the future of mobility — where vehicle dynamics meets machine intelligence. B.E. Automobile Engineering @ KCG College of Technology · CGPA 8.6/10</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary">⚡ View Projects</a>
+      <a href="#contact" class="btn btn-outline">↓ Download Resume</a>
+    </div>
+  </div>
+  <div class="hero-floater">
+    <div class="orbit-dot"></div>
+    <div class="orbit-dot"></div>
+    <div class="floater-ring ring1"></div>
+    <div class="floater-ring ring2"></div>
+    <div class="floater-ring ring3"></div>
+    <div class="floater-center">
+      <div class="floater-text">VEHICLE<br>DYNAMICS<br>——<br>ML / AI<br>——<br>CAD / CAM</div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">SolidWorks</span>
+    <span class="ticker-item">Python · Scikit-learn</span>
+    <span class="ticker-item">Vehicle Dynamics</span>
+    <span class="ticker-item">Machine Learning</span>
+    <span class="ticker-item">AutoCAD</span>
+    <span class="ticker-item">Deep Learning</span>
+    <span class="ticker-item">CGPA 8.6</span>
+    <span class="ticker-item">SAEINDIA</span>
+    <span class="ticker-item">NPTEL Certified</span>
+    <span class="ticker-item">Suspension Systems</span>
+    <span class="ticker-item">EDA Pipelines</span>
+    <span class="ticker-item">IC Engines</span>
+    <span class="ticker-item">SolidWorks</span>
+    <span class="ticker-item">Python · Scikit-learn</span>
+    <span class="ticker-item">Vehicle Dynamics</span>
+    <span class="ticker-item">Machine Learning</span>
+    <span class="ticker-item">AutoCAD</span>
+    <span class="ticker-item">Deep Learning</span>
+    <span class="ticker-item">CGPA 8.6</span>
+    <span class="ticker-item">SAEINDIA</span>
+    <span class="ticker-item">NPTEL Certified</span>
+    <span class="ticker-item">Suspension Systems</span>
+    <span class="ticker-item">EDA Pipelines</span>
+    <span class="ticker-item">IC Engines</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">ABOUT ME</div>
+  <div class="section-title reveal">Engineer. Analyst. Builder.</div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I'm a final-year Automobile Engineering student at KCG College of Technology, Chennai, positioned at the intersection of mechanical engineering and data science — applying ML-driven analytics to automotive systems.</p>
+      <p>From designing adaptive suspension geometries in SolidWorks to building deep-learning fault detection systems, I bridge the physical and digital worlds of mobility engineering.</p>
+      <p>Active SAEINDIA member, IIT PALs peer mentor, and NSS volunteer — driven by both technical depth and collaborative problem-solving.</p>
+    </div>
+    <div class="about-stats reveal">
+      <div class="stat-card"><span class="stat-num">8.6</span><span class="stat-label">CGPA / 10</span></div>
+      <div class="stat-card"><span class="stat-num">5+</span><span class="stat-label">Projects</span></div>
+      <div class="stat-card"><span class="stat-num">2</span><span class="stat-label">Internships</span></div>
+      <div class="stat-card"><span class="stat-num">5</span><span class="stat-label">Certifications</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-section">
+  <div class="section-label">TECHNICAL SKILLS</div>
+  <div class="section-title reveal">Core Competencies</div>
+  <div class="skills-grid">
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Automotive Engineering</div>
+      <div class="skill-item"><span class="skill-name">Vehicle Dynamics</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:0" data-w="88%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Suspension Systems</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:0" data-w="85%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">IC Engines</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:0" data-w="80%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Automotive Electronics</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:0" data-w="75%"></div></div></div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">CAD & Design Tools</div>
+      <div class="skill-item"><span class="skill-name">SolidWorks</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:0" data-w="90%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">AutoCAD</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:0" data-w="85%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">CATIA</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:0" data-w="55%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">GD&T</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:0" data-w="70%"></div></div></div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Data Science & ML</div>
+      <div class="skill-item"><span class="skill-name">Python / Pandas</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:0" data-w="85%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Scikit-learn</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:0" data-w="80%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Deep Learning (CNN)</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:0" data-w="72%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">SQL</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:0" data-w="70%"></div></div></div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Tools & Workflow</div>
+      <div class="skill-item"><span class="skill-name">Jupyter / VS Code</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:0" data-w="88%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Matplotlib / Seaborn</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:0" data-w="82%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">English</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:0" data-w="95%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Tamil</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:0" data-w="100%"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">PROJECTS</div>
+  <div class="section-title reveal">Featured Work</div>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-num">PROJECT_01</div>
+      <div class="project-title">Adaptive Suspension Mechanism Design</div>
+      <div class="project-desc">Electronically adaptive suspension system for dynamic camber adjustment to improve tyre-road contact and cornering stability. Full kinematic analysis with roll-centre calculation and weight transfer simulation.</div>
+      <div class="project-tags">
+        <span class="tag">SolidWorks</span>
+        <span class="tag orange">Vehicle Dynamics</span>
+        <span class="tag purple">Kinematic Analysis</span>
+        <span class="tag">GD&T</span>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-num">PROJECT_02</div>
+      <div class="project-title">Acoustic Vehicle Fault Detection System</div>
+      <div class="project-desc">Deep-learning pipeline using CNN/ResNet-18 to classify engine faults from audio mel spectrograms. End-to-end data-to-visualisation workflow with an interactive inference dashboard.</div>
+      <div class="project-tags">
+        <span class="tag">Python</span>
+        <span class="tag purple">CNN / ResNet-18</span>
+        <span class="tag orange">Deep Learning</span>
+        <span class="tag">Mel Spectrograms</span>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-num">PROJECT_03</div>
+      <div class="project-title">Customer Churn Prediction – ML Classification</div>
+      <div class="project-desc">Supervised ML classification model on 7,000+ customer records. EDA, feature engineering, regex-based text preprocessing, and hyperparameter tuning achieving ~80% prediction accuracy with insight dashboards.</div>
+      <div class="project-tags">
+        <span class="tag">Scikit-learn</span>
+        <span class="tag orange">Pandas / NumPy</span>
+        <span class="tag">EDA</span>
+        <span class="tag purple">Classification</span>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-num">PROJECT_04</div>
+      <div class="project-title">SAE Bicycle Design Challenge</div>
+      <div class="project-desc">Competitive SAEINDIA student project — structural optimisation, load-bearing analysis, and weight reduction for mechanical components. Focused on drivetrain efficiency and material selection.</div>
+      <div class="project-tags">
+        <span class="tag">SolidWorks</span>
+        <span class="tag orange">Structural Analysis</span>
+        <span class="tag">SAEINDIA</span>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-num">PROJECT_05</div>
+      <div class="project-title">TIFAN Agricultural Vehicle – SAEINDIA</div>
+      <div class="project-desc">Multidisciplinary team project for an agricultural utility vehicle. Contributed to drivetrain packaging, frame geometry design, and functional component system integration across departments.</div>
+      <div class="project-tags">
+        <span class="tag">System Integration</span>
+        <span class="tag purple">Drivetrain Design</span>
+        <span class="tag orange">SAEINDIA</span>
+        <span class="tag">Team Project</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline" class="timeline-section">
+  <div class="section-label">EXPERIENCE & EDUCATION</div>
+  <div class="section-title reveal">My Journey</div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2023 – 2027 (Expected)</div>
+      <div class="timeline-title">B.E. – Automobile Engineering</div>
+      <div class="timeline-org">KCG College of Technology · Anna University · Chennai · CGPA 8.6/10</div>
+      <div class="timeline-desc">Vehicle Dynamics, Suspension & Steering, IC Engines, Automotive Electronics, CAD/CAM, Mechatronics. Member SAEINDIA Chapter · IIT PALs Peer Mentor · NSS Volunteer.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:var(--accent2);box-shadow:0 0 12px var(--accent2)"></div>
+      <div class="timeline-date">Dec 2025 – Jan 2026</div>
+      <div class="timeline-title">Machine Learning Intern</div>
+      <div class="timeline-org">Saiket Systems · Remote · ID: SKS/A2/C74658</div>
+      <div class="timeline-desc">Built supervised ML classification and regression models in Python. Automated data ingestion and feature-engineering pipelines. EDA on raw log-style records: pattern detection, outlier flagging, and visualisation.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:var(--accent3);box-shadow:0 0 12px var(--accent3)"></div>
+      <div class="timeline-date">2024</div>
+      <div class="timeline-title">CAD & CAM Intern</div>
+      <div class="timeline-org">NSIC Service Centre · Chennai</div>
+      <div class="timeline-desc">Developed detailed 2D/3D CAD models of mechanical components. CNC programming, tool path generation, design validation, and manufacturing process planning with senior engineers.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2023 – 2024</div>
+      <div class="timeline-title">SAEINDIA Competitions</div>
+      <div class="timeline-org">SAE Bicycle Design Challenge · TIFAN Agricultural Vehicle</div>
+      <div class="timeline-desc">National-level automotive engineering competitions. Structural optimisation, drivetrain design, and cross-functional team collaboration.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div class="section-label">CERTIFICATIONS</div>
+  <div class="section-title reveal">Credentials</div>
+  <div class="certs-grid">
+    <div class="cert-card reveal"><div class="cert-icon">🏛️</div><div><div class="cert-name">Python for Data Science</div><div class="cert-issuer">NPTEL · IIT Madras · 2024</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">🤖</div><div><div class="cert-name">AI & Machine Learning</div><div class="cert-issuer">NPTEL · IIT Madras · 2024</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">🌐</div><div><div class="cert-name">Google AI Essentials</div><div class="cert-issuer">Google · 2024</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">📊</div><div><div class="cert-name">Data Analytics</div><div class="cert-issuer">Tata Forage Virtual Experience · 2024</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">💼</div><div><div class="cert-name">TCS NQT</div><div class="cert-issuer">Tata Consultancy Services · 2025</div></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="section-label">CONTACT</div>
+  <div class="section-title reveal">Get In Touch</div>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-text">bblavanya78@gmail.com<small>Email</small></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div class="contact-text">+91-8939923340<small>Phone · WhatsApp</small></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div class="contact-text">Chennai, Tamil Nadu – 600115<small>India</small></div>
+      </div>
+    </div>
+    <div class="download-box reveal">
+      <h3>📄 DOWNLOAD RESUME</h3>
+      <p>Get a copy of my full resume tailored for automobile engineering and ML/data science roles.</p>
+      <div class="download-btns">
+        <a href="#" class="btn btn-primary" style="justify-content:center" onclick="alert('Attach your PDF resume to enable this download!')">⬇ Automobile Engineering CV</a>
+        <a href="#" class="btn btn-outline" style="justify-content:center" onclick="alert('Attach your Bosch CV to enable this download!')">⬇ Working Student / Bosch CV</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">LAVANYA B</div>
+  <div class="footer-copy">© 2026 · B.E. Automobile Engineering · KCG College of Technology · Chennai</div>
+</footer>
+
+<script>
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx-5+'px';cursor.style.top=my-5+'px';});
+function animRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx-18+'px';ring.style.top=ry-18+'px';requestAnimationFrame(animRing);}
+animRing();
+document.querySelectorAll('a,.project-card,.stat-card,.cert-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.transform='scale(1.8)';ring.style.borderColor='var(--accent2)';});
+  el.addEventListener('mouseleave',()=>{ring.style.transform='scale(1)';ring.style.borderColor='var(--accent)';});
+});
+const revealAll=()=>{document.querySelectorAll('.reveal,.timeline-item').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<window.innerHeight-80)el.classList.add('visible');});};
+window.addEventListener('scroll',revealAll);revealAll();
+const animateBars=()=>{document.querySelectorAll('.skill-bar').forEach(bar=>{const r=bar.getBoundingClientRect();if(r.top<window.innerHeight-50&&!bar.dataset.animated){bar.style.width=bar.dataset.w;bar.dataset.animated='1';}});};
+window.addEventListener('scroll',animateBars);animateBars();
+</script>
+</body>
+</html>
